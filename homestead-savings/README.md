@@ -77,3 +77,11 @@ One call per address, from `server.js`:
 - Fields read: `units[].name`, `type`, `rates.adopted`; `parcel.value` (`kind`, `amount`, `tax_year`); `county.name`;
   `address.normalized`; the `X-Request-Id` header.
 - An error answer is `{ "error": { "code", "message" } }`; the page shows its message.
+
+## Attribution
+
+```html
+<p><small>District tax data by <a href="https://texastaxapi.com/">TexasTaxAPI.com</a></small></p>
+```
+
+texastaxapi.com's terms ask for this line on public pages that show its results: https://texastaxapi.com/terms

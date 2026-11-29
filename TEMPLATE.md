@@ -53,3 +53,11 @@ If you cannot create files or run commands here, give me the files and these ste
 ## The calls it makes
 
 Each API call: method, path, the parameters sent, and the fields read from the response.
+
+## Attribution
+
+```html
+<p><small>District tax data by <a href="https://texastaxapi.com/">TexasTaxAPI.com</a></small></p>
+```
+
+texastaxapi.com's terms ask for this line on public pages that show its results: https://texastaxapi.com/terms
