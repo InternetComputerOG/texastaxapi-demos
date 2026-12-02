@@ -79,7 +79,7 @@
         body.units.map((u) => ({ name: u.name, type: u.type, levy: u.levy, adopted: u.rates?.adopted ?? null })),
       );
       // A lookup returns only what the county lists, so "none listed", never "no notice required".
-      $("none").textContent = r && !r.districts.length ? "This parcel's tax records list no MUD, PID or ESD." : "";
+      $("none").textContent = r && !r.districts.length ? "This parcel's tax records list no MUD, MMD, drainage district, PID or ESD." : "";
       $("table").hidden = !r || !r.districts.length;
       $("total").textContent = r ? money(r.total) + " a year" : "Enter the value as a number of dollars.";
       if (!r) $("none").textContent = "Enter the value as a number of dollars.";

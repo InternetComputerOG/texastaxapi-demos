@@ -1,5 +1,6 @@
 {
   "slug": "dscr",
+  "tax_year": 2026,
   "formula": "DSCR = monthly rent / PITIA, PITIA = mortgage-escrow monthly total (P&I + tax/12 + insurance/12 + HOA); 2 places; bands 1.00 and 1.25",
   "rates_source": "local wrangler dev site-lane answers, 2026-11-24, tax_year 2026 (work/research/demos/discovery.md, AS3)",
   "examples": [

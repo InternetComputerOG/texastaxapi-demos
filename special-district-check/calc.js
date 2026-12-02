@@ -5,6 +5,8 @@
 //     Water Code § 49.452 notice to purchaser;
 //   - a public improvement district (type pid): the Property Code § 5.014 notice. A PID levies an assessment
 //     (`levy: "assessment"`), not a tax rate, so it is never summed as a tax;
+//   - a municipal management district (type mmd): the § 49.452 notice too (since HB 2815, 2023), and a drainage
+//     district (type drainage) when it covers less than all of a county (§ 49.452(a)(2)(B));
 //   - an emergency services district (type esd): no purchaser notice; its rate is capped at 10¢ per $100.
 //
 // For each one:
@@ -21,6 +23,8 @@ const WATER = ["mud", "ud", "wd", "wcid", "fwsd", "lid"];
 const NOTICE = {
   ...Object.fromEntries(WATER.map((t) => [t, "Water Code 49.452"])),
   pid: "Property Code 5.014",
+  mmd: "Water Code 49.452",
+  drainage: "Water Code 49.452, if the district covers less than all of a county",
   esd: null,
 };
 

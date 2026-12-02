@@ -1,5 +1,6 @@
 {
   "slug": "homestead-savings",
+  "tax_year": 2026,
   "formula": "school exemption = min(value, 140000, plus 60000 if 65+ or disabled) (Tax Code 11.13(b), (c)); savings = round_half_up(exemption * school adopted rate / 100, cents); local-option exemptions (11.13(n)) are not in the answer and are not computed",
   "rates_source": "local wrangler dev site-lane answers, 2026-11-24, tax_year 2026 (work/research/demos/discovery.md, AS3)",
   "examples": [

@@ -15,19 +15,20 @@ levies, and which purchaser notice it carries.
 ## The formula and its sources
 
 - **Which units:** each unit the API types as a water district under Water Code chapter 49 (`mud`, `ud`, `wd`,
-  `wcid`, `fwsd`, `lid`), a public improvement district (`pid`) or an emergency services district (`esd`).
-  Drainage districts and municipal management districts are not in this list.
+  `wcid`, `fwsd`, `lid`), a municipal management district (`mmd`), a drainage district (`drainage`), a public
+  improvement district (`pid`) or an emergency services district (`esd`).
 - **Tax per district** = value × its adopted rate ÷ 100, rounded half up to the cent
   ([Tax Code § 26.09](https://statutes.capitol.texas.gov/Docs/TX/htm/TX.26.htm#26.09)).
   **Share** = its tax ÷ the total tax of every unit on the parcel.
 - **Notices:** a water district carries the notice to purchaser of
   [Water Code § 49.452](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.49.htm#49.452) (TREC 20-19 ¶ 6E(3)); a PID
   the notice of [Property Code § 5.014](https://statutes.capitol.texas.gov/Docs/PR/htm/PR.5.htm#5.014) (¶ 6E(7)). An
-  ESD carries no purchaser notice; its rate is capped at 10¢
+  MMD carries the § 49.452 notice too (since HB 2815, 2023), and a drainage district does when it covers less than
+  all of a county (§ 49.452(a)(2)(B)). An ESD carries no purchaser notice; its rate is capped at 10¢
   ([Tex. Const. art. III § 48-e](https://statutes.capitol.texas.gov/Docs/CN/htm/CN.3.htm#3.48-e)).
 - **PIDs:** a unit whose `levy` is `assessment` levies an assessment, not a tax rate. It is never summed; its amount
   is shown where the API gives one, and otherwise comes from the city or county.
-- **None found:** the page says "this parcel's tax records list no MUD, PID or ESD", never that a notice is not
+- **None found:** the page says "this parcel's tax records list no MUD, MMD, drainage district, PID or ESD", never that a notice is not
   required: a lookup returns only the units the county lists.
 
 The math is in `calc.js`; `examples.json` holds worked examples that `calc.test.js` checks.

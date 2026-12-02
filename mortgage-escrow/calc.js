@@ -2,7 +2,7 @@
 // page and the tests share it.
 //
 // The property tax = the sum over the taxing units of price × adopted rate / 100, each rounded half up to the cent
-// (rates are per $100 of value), with no exemptions: a seller's homestead exemption does not transfer to a buyer.
+// (rates are per $100 of value), with no exemptions: a buyer applies for their own, in their own name (Form 50-114).
 // A unit with no adopted rate yet is left out and named; a PID's assessment is not a tax and is not passed here.
 // The tax arithmetic is exact: amounts are BigInt cents and rates BigInt with 10 decimal places.
 //

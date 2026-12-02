@@ -1,5 +1,6 @@
 {
   "slug": "property-tax-estimate",
+  "tax_year": 2026,
   "formula": "tax per unit = round_half_up(value * adopted_rate / 100, cents); total = sum of unit taxes; a unit with no adopted rate is listed in left_out and not summed",
   "rates_source": "local wrangler dev site-lane answers, 2026-11-24, tax_year 2026 (work/research/demos/discovery.md, AS3)",
   "examples": [

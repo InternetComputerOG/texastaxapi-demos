@@ -19,7 +19,7 @@ other special districts included.
   standard amortisation formula), or loan ÷ n at a zero rate.
 - **Property tax** = the sum over the taxing units of the price × adopted rate ÷ 100, each rounded half up to the cent
   ([Tax Code § 26.09](https://statutes.capitol.texas.gov/Docs/TX/htm/TX.26.htm#26.09)), with no exemptions: a
-  seller's homestead exemption does not transfer to the buyer, and a sale resets the value toward the price. A unit
+  buyer applies for their own, in their own name (Form 50-114), and a sale resets the value toward the price. A unit
   with no adopted rate yet is left out and named beside the escrow line, so the tax is low. A PID's assessment is not
   a tax and is left out.
 - **Monthly payment** = principal and interest + tax ÷ 12 + insurance ÷ 12 + HOA, each figure rounded half up to the

@@ -1,10 +1,11 @@
 {
   "slug": "special-district-check",
-  "formula": "for each MUD, UD, WD, WCID, FWSD, LID (Water Code ch. 49 notice), PID (Property Code 5.014 notice) and ESD (no purchaser notice): tax = round_half_up(value * adopted_rate / 100, cents); share = tax / total (4 places)",
+  "tax_year": 2026,
+  "formula": "for each MUD, UD, WD, WCID, FWSD, LID, MMD (Water Code 49.452 notice), drainage district (49.452 notice if less than all of a county), PID (Property Code 5.014 notice) and ESD (no purchaser notice): tax = round_half_up(value * adopted_rate / 100, cents); share = tax / total (4 places)",
   "rates_source": "local wrangler dev site-lane answers, 2026-11-24, tax_year 2026 (work/research/demos/discovery.md, AS3)",
   "examples": [
     {
-      "name": "Fort Bend, $400,000: a MUD and an ESD",
+      "name": "Fort Bend, $400,000: a MUD, an ESD and two drainage districts",
       "input": {
         "value": 400000,
         "units": [
@@ -49,6 +50,14 @@
       "expected": {
         "districts": [
           {
+            "name": "FORT BEND CO DRNG",
+            "type": "drainage",
+            "rate": "0.010000",
+            "tax": "40.00",
+            "share_of_total": "0.0051",
+            "notice": "Water Code 49.452, if the district covers less than all of a county"
+          },
+          {
             "name": "CINCO MUD 12",
             "type": "mud",
             "rate": "0.195000",
@@ -63,6 +72,14 @@
             "tax": "387.11",
             "share_of_total": "0.0491",
             "notice": null
+          },
+          {
+            "name": "WILLOW-FORK DRNG",
+            "type": "drainage",
+            "rate": "0.145000",
+            "tax": "580.00",
+            "share_of_total": "0.0736",
+            "notice": "Water Code 49.452, if the district covers less than all of a county"
           }
         ],
         "total": "7883.51",
@@ -136,7 +153,7 @@
       }
     },
     {
-      "name": "Brazoria, Pearland, $285,500: no special district needing a notice",
+      "name": "Brazoria, Pearland, $285,500: a drainage district and an MMD",
       "input": {
         "value": 285500,
         "units": [
@@ -191,9 +208,26 @@
         ]
       },
       "expected": {
-        "districts": [],
+        "districts": [
+          {
+            "name": "BRAZORIA COUNTY DRAINAGE DISTRICT #4 (PEARLAND)",
+            "type": "drainage",
+            "rate": "0.111267",
+            "tax": "317.67",
+            "share_of_total": "0.0463",
+            "notice": "Water Code 49.452, if the district covers less than all of a county"
+          },
+          {
+            "name": "PEARLAND MUNICIPAL MANAGEMENT DIST #2",
+            "type": "mmd",
+            "rate": "0.076150",
+            "tax": "217.41",
+            "share_of_total": "0.0317",
+            "notice": "Water Code 49.452"
+          }
+        ],
         "total": "6856.31",
-        "any_notice": false
+        "any_notice": true
       }
     }
   ]

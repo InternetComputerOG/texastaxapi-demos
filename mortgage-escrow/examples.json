@@ -1,5 +1,6 @@
 {
   "slug": "mortgage-escrow",
+  "tax_year": 2026,
   "formula": "P&I = L*r/(1-(1+r)^-n), L = price*(1-down), r = annual rate/12, n = years*12; tax = the property-tax-estimate total at value = price (no exemptions); monthly = P&I + tax/12 + insurance/12 + HOA; each output rounded half up to cents at the end",
   "rates_source": "local wrangler dev site-lane answers, 2026-11-24, tax_year 2026 (work/research/demos/discovery.md, AS3)",
   "examples": [
