@@ -1,0 +1,802 @@
+{
+  "slug": "new-construction-tax-escrow",
+  "formula": "work/research/demos/discovery.md \u00a76.7: T1 = the property-tax-estimate total at the recorded value, T2 at the finished value (same adopted rates, no exemptions); p1 = the lender's monthly figure, else round(T1/12) (round(T2/12) when closing is on or after October of the year after the recorded tax year); cushion = 2 x monthly; on hand when the second bill is due = 12 x p1 + 2 x p1; p2 = round(T2/12); shortage = max(0, T2 + 2 x p2 - on hand), spread over 12 months; catch-up monthly = p2 + round(shortage/12); columns: year ahead p2, catch-up round((T2 - 12 x p1)/12), cushion refill the rest; half up to the cent",
+  "rates_source": "Harris: texastaxapi.com lookup of account 1481970010001 (workers/web/seo/records/property-tax-new-construction-texas/), its local run 2026-12-03 equal unit for unit; Fort Bend: local wrangler dev lookup 2026-12-03; tax_year 2026",
+  "examples": [
+    {
+      "name": "Bridgeland new build, Harris (P04's example): recorded $73,300, finished about $495,304, HC WCID 158 left out",
+      "input": {
+        "recorded_value": 73300,
+        "tax_year": 2026,
+        "finished_value": 495304,
+        "closing_month": "2026-12",
+        "lender_monthly": null,
+        "units": [
+          {
+            "name": "WALLER ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "1.052800"
+          },
+          {
+            "name": "HC MUD 491",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.000000"
+          },
+          {
+            "name": "HARRIS COUNTY",
+            "type": "county",
+            "levy": "tax",
+            "adopted": "0.417500"
+          },
+          {
+            "name": "HARRIS CO FLOOD CNTRL",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.052660"
+          },
+          {
+            "name": "PORT OF HOUSTON AUTHY",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.006030"
+          },
+          {
+            "name": "HARRIS CO HOSP DIST",
+            "type": "hospital",
+            "levy": "tax",
+            "adopted": "0.195280"
+          },
+          {
+            "name": "HARRIS CO EDUC DEPT",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.004797"
+          },
+          {
+            "name": "HC EMERG SRV DIST 9",
+            "type": "esd",
+            "levy": "tax",
+            "adopted": "0.045000"
+          },
+          {
+            "name": "HC WCID 158",
+            "type": "wcid",
+            "levy": "tax",
+            "adopted": null
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "2033.40",
+        "second_year_tax": "13740.07",
+        "left_out": ["HC WCID 158"],
+        "first_year_units": [
+          "771.70",
+          "733.00",
+          "306.03",
+          "38.60",
+          "4.42",
+          "143.14",
+          "3.52",
+          "32.99",
+          null
+        ],
+        "second_year_units": [
+          "5214.56",
+          "4953.04",
+          "2067.89",
+          "260.83",
+          "29.87",
+          "967.23",
+          "23.76",
+          "222.89",
+          null
+        ],
+        "escrow_basis": "first_year_tax",
+        "monthly_before": "169.45",
+        "cushion_before": "338.90",
+        "on_hand_at_second_bill": "2372.30",
+        "monthly_after": "1145.01",
+        "cushion_after": "2290.02",
+        "shortage": "13657.79",
+        "deficiency": "11367.77",
+        "surplus": "0.00",
+        "shortage_monthly": "1138.15",
+        "columns": {
+          "Before": ["169.45", "0.00", "0.00"],
+          "Catch-up year": ["1145.01", "975.56", "162.59"],
+          "After": ["1145.01", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "2283.16",
+        "dates": {
+          "first_payment": "2027-02",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "catch_up_from": "2028-02",
+          "catch_up_to": "2029-01",
+          "after_from": "2029-02"
+        }
+      }
+    },
+    {
+      "name": "Same home at its $574,900 list price",
+      "input": {
+        "recorded_value": 73300,
+        "tax_year": 2026,
+        "finished_value": 574900,
+        "closing_month": "2026-12",
+        "lender_monthly": null,
+        "units": [
+          {
+            "name": "WALLER ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "1.052800"
+          },
+          {
+            "name": "HC MUD 491",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.000000"
+          },
+          {
+            "name": "HARRIS COUNTY",
+            "type": "county",
+            "levy": "tax",
+            "adopted": "0.417500"
+          },
+          {
+            "name": "HARRIS CO FLOOD CNTRL",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.052660"
+          },
+          {
+            "name": "PORT OF HOUSTON AUTHY",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.006030"
+          },
+          {
+            "name": "HARRIS CO HOSP DIST",
+            "type": "hospital",
+            "levy": "tax",
+            "adopted": "0.195280"
+          },
+          {
+            "name": "HARRIS CO EDUC DEPT",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.004797"
+          },
+          {
+            "name": "HC EMERG SRV DIST 9",
+            "type": "esd",
+            "levy": "tax",
+            "adopted": "0.045000"
+          },
+          {
+            "name": "HC WCID 158",
+            "type": "wcid",
+            "levy": "tax",
+            "adopted": null
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "2033.40",
+        "second_year_tax": "15948.12",
+        "left_out": ["HC WCID 158"],
+        "first_year_units": [
+          "771.70",
+          "733.00",
+          "306.03",
+          "38.60",
+          "4.42",
+          "143.14",
+          "3.52",
+          "32.99",
+          null
+        ],
+        "second_year_units": [
+          "6052.55",
+          "5749.00",
+          "2400.21",
+          "302.74",
+          "34.67",
+          "1122.66",
+          "27.58",
+          "258.71",
+          null
+        ],
+        "escrow_basis": "first_year_tax",
+        "monthly_before": "169.45",
+        "cushion_before": "338.90",
+        "on_hand_at_second_bill": "2372.30",
+        "monthly_after": "1329.01",
+        "cushion_after": "2658.02",
+        "shortage": "16233.84",
+        "deficiency": "13575.82",
+        "surplus": "0.00",
+        "shortage_monthly": "1352.82",
+        "columns": {
+          "Before": ["169.45", "0.00", "0.00"],
+          "Catch-up year": ["1329.01", "1159.56", "193.26"],
+          "After": ["1329.01", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "2681.83",
+        "dates": {
+          "first_payment": "2027-02",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "catch_up_from": "2028-02",
+          "catch_up_to": "2029-01",
+          "after_from": "2029-02"
+        }
+      }
+    },
+    {
+      "name": "Finished neighbor, Harris: recorded $463,783 already near a typed $495,304 (small shortage)",
+      "input": {
+        "recorded_value": 463783,
+        "tax_year": 2026,
+        "finished_value": 495304,
+        "closing_month": "2026-12",
+        "lender_monthly": null,
+        "units": [
+          {
+            "name": "WALLER ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "1.052800"
+          },
+          {
+            "name": "HC MUD 491",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.000000"
+          },
+          {
+            "name": "HARRIS COUNTY",
+            "type": "county",
+            "levy": "tax",
+            "adopted": "0.417500"
+          },
+          {
+            "name": "HARRIS CO FLOOD CNTRL",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.052660"
+          },
+          {
+            "name": "PORT OF HOUSTON AUTHY",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.006030"
+          },
+          {
+            "name": "HARRIS CO HOSP DIST",
+            "type": "hospital",
+            "levy": "tax",
+            "adopted": "0.195280"
+          },
+          {
+            "name": "HARRIS CO EDUC DEPT",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.004797"
+          },
+          {
+            "name": "HC EMERG SRV DIST 9",
+            "type": "esd",
+            "levy": "tax",
+            "adopted": "0.045000"
+          },
+          {
+            "name": "HC WCID 158",
+            "type": "wcid",
+            "levy": "tax",
+            "adopted": null
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "12865.66",
+        "second_year_tax": "13740.07",
+        "left_out": ["HC WCID 158"],
+        "first_year_units": [
+          "4882.71",
+          "4637.83",
+          "1936.29",
+          "244.23",
+          "27.97",
+          "905.68",
+          "22.25",
+          "208.70",
+          null
+        ],
+        "second_year_units": [
+          "5214.56",
+          "4953.04",
+          "2067.89",
+          "260.83",
+          "29.87",
+          "967.23",
+          "23.76",
+          "222.89",
+          null
+        ],
+        "escrow_basis": "first_year_tax",
+        "monthly_before": "1072.14",
+        "cushion_before": "2144.28",
+        "on_hand_at_second_bill": "15009.96",
+        "monthly_after": "1145.01",
+        "cushion_after": "2290.02",
+        "shortage": "1020.13",
+        "deficiency": "0.00",
+        "surplus": "0.00",
+        "shortage_monthly": "85.01",
+        "columns": {
+          "Before": ["1072.14", "0.00", "0.00"],
+          "Catch-up year": ["1145.01", "72.87", "12.14"],
+          "After": ["1145.01", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "1230.02",
+        "dates": {
+          "first_payment": "2027-02",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "catch_up_from": "2028-02",
+          "catch_up_to": "2029-01",
+          "after_from": "2029-02"
+        }
+      }
+    },
+    {
+      "name": "Finished neighbor at its recorded $463,783 (no shortage)",
+      "input": {
+        "recorded_value": 463783,
+        "tax_year": 2026,
+        "finished_value": 463783,
+        "closing_month": "2026-12",
+        "lender_monthly": null,
+        "units": [
+          {
+            "name": "WALLER ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "1.052800"
+          },
+          {
+            "name": "HC MUD 491",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.000000"
+          },
+          {
+            "name": "HARRIS COUNTY",
+            "type": "county",
+            "levy": "tax",
+            "adopted": "0.417500"
+          },
+          {
+            "name": "HARRIS CO FLOOD CNTRL",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.052660"
+          },
+          {
+            "name": "PORT OF HOUSTON AUTHY",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.006030"
+          },
+          {
+            "name": "HARRIS CO HOSP DIST",
+            "type": "hospital",
+            "levy": "tax",
+            "adopted": "0.195280"
+          },
+          {
+            "name": "HARRIS CO EDUC DEPT",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.004797"
+          },
+          {
+            "name": "HC EMERG SRV DIST 9",
+            "type": "esd",
+            "levy": "tax",
+            "adopted": "0.045000"
+          },
+          {
+            "name": "HC WCID 158",
+            "type": "wcid",
+            "levy": "tax",
+            "adopted": null
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "12865.66",
+        "second_year_tax": "12865.66",
+        "left_out": ["HC WCID 158"],
+        "first_year_units": [
+          "4882.71",
+          "4637.83",
+          "1936.29",
+          "244.23",
+          "27.97",
+          "905.68",
+          "22.25",
+          "208.70",
+          null
+        ],
+        "second_year_units": [
+          "4882.71",
+          "4637.83",
+          "1936.29",
+          "244.23",
+          "27.97",
+          "905.68",
+          "22.25",
+          "208.70",
+          null
+        ],
+        "escrow_basis": "first_year_tax",
+        "monthly_before": "1072.14",
+        "cushion_before": "2144.28",
+        "on_hand_at_second_bill": "15009.96",
+        "monthly_after": "1072.14",
+        "cushion_after": "2144.28",
+        "shortage": "0.00",
+        "deficiency": "0.00",
+        "surplus": "0.02",
+        "shortage_monthly": "0.00",
+        "columns": {
+          "Before": ["1072.14", "0.00", "0.00"],
+          "Catch-up year": ["1072.14", "0.00", "0.00"],
+          "After": ["1072.14", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "1072.14",
+        "dates": {
+          "first_payment": "2027-02",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "catch_up_from": "2028-02",
+          "catch_up_to": "2029-01",
+          "after_from": "2029-02"
+        }
+      }
+    },
+    {
+      "name": "Bridgeland, the lender set escrow at $200 a month",
+      "input": {
+        "recorded_value": 73300,
+        "tax_year": 2026,
+        "finished_value": 495304,
+        "closing_month": "2026-12",
+        "lender_monthly": 200,
+        "units": [
+          {
+            "name": "WALLER ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "1.052800"
+          },
+          {
+            "name": "HC MUD 491",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.000000"
+          },
+          {
+            "name": "HARRIS COUNTY",
+            "type": "county",
+            "levy": "tax",
+            "adopted": "0.417500"
+          },
+          {
+            "name": "HARRIS CO FLOOD CNTRL",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.052660"
+          },
+          {
+            "name": "PORT OF HOUSTON AUTHY",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.006030"
+          },
+          {
+            "name": "HARRIS CO HOSP DIST",
+            "type": "hospital",
+            "levy": "tax",
+            "adopted": "0.195280"
+          },
+          {
+            "name": "HARRIS CO EDUC DEPT",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.004797"
+          },
+          {
+            "name": "HC EMERG SRV DIST 9",
+            "type": "esd",
+            "levy": "tax",
+            "adopted": "0.045000"
+          },
+          {
+            "name": "HC WCID 158",
+            "type": "wcid",
+            "levy": "tax",
+            "adopted": null
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "2033.40",
+        "second_year_tax": "13740.07",
+        "left_out": ["HC WCID 158"],
+        "first_year_units": [
+          "771.70",
+          "733.00",
+          "306.03",
+          "38.60",
+          "4.42",
+          "143.14",
+          "3.52",
+          "32.99",
+          null
+        ],
+        "second_year_units": [
+          "5214.56",
+          "4953.04",
+          "2067.89",
+          "260.83",
+          "29.87",
+          "967.23",
+          "23.76",
+          "222.89",
+          null
+        ],
+        "escrow_basis": "lender",
+        "monthly_before": "200.00",
+        "cushion_before": "400.00",
+        "on_hand_at_second_bill": "2800.00",
+        "monthly_after": "1145.01",
+        "cushion_after": "2290.02",
+        "shortage": "13230.09",
+        "deficiency": "10940.07",
+        "surplus": "0.00",
+        "shortage_monthly": "1102.51",
+        "columns": {
+          "Before": ["200.00", "0.00", "0.00"],
+          "Catch-up year": ["1145.01", "945.01", "157.50"],
+          "After": ["1145.01", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "2247.52",
+        "dates": {
+          "first_payment": "2027-02",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "catch_up_from": "2028-02",
+          "catch_up_to": "2029-01",
+          "after_from": "2029-02"
+        }
+      }
+    },
+    {
+      "name": "Sienna new build, Fort Bend: recorded $179,087, price $345,990, Missouri City Limited Purpose left out",
+      "input": {
+        "recorded_value": 179087,
+        "tax_year": 2026,
+        "finished_value": 345990,
+        "closing_month": "2026-12",
+        "lender_monthly": null,
+        "units": [
+          {
+            "name": "FORT BEND CO DRNG",
+            "type": "drainage",
+            "levy": "tax",
+            "adopted": "0.010000"
+          },
+          {
+            "name": "FORT BEND CO GEN FUND",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.407000"
+          },
+          {
+            "name": "Missouri City Limited Purpose",
+            "type": "other",
+            "levy": "tax",
+            "adopted": null
+          },
+          {
+            "name": "SIENNA MUD  6",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.050000"
+          },
+          {
+            "name": "FORT BEND ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "0.996900"
+          },
+          {
+            "name": "SIENNA PARKS & LID",
+            "type": "lid",
+            "levy": "tax",
+            "adopted": "0.412500"
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "5151.25",
+        "second_year_tax": "9952.06",
+        "left_out": ["Missouri City Limited Purpose"],
+        "first_year_units": [
+          "17.91",
+          "728.88",
+          null,
+          "1880.41",
+          "1785.32",
+          "738.73"
+        ],
+        "second_year_units": [
+          "34.60",
+          "1408.18",
+          null,
+          "3632.90",
+          "3449.17",
+          "1427.21"
+        ],
+        "escrow_basis": "first_year_tax",
+        "monthly_before": "429.27",
+        "cushion_before": "858.54",
+        "on_hand_at_second_bill": "6009.78",
+        "monthly_after": "829.34",
+        "cushion_after": "1658.68",
+        "shortage": "5600.96",
+        "deficiency": "3942.28",
+        "surplus": "0.00",
+        "shortage_monthly": "466.75",
+        "columns": {
+          "Before": ["429.27", "0.00", "0.00"],
+          "Catch-up year": ["829.34", "400.07", "66.68"],
+          "After": ["829.34", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "1296.09",
+        "dates": {
+          "first_payment": "2027-02",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "catch_up_from": "2028-02",
+          "catch_up_to": "2029-01",
+          "after_from": "2029-02"
+        }
+      }
+    },
+    {
+      "name": "Bridgeland, closing in Oct 2027 after the second bill is known (escrow set on it)",
+      "input": {
+        "recorded_value": 73300,
+        "tax_year": 2026,
+        "finished_value": 495304,
+        "closing_month": "2027-10",
+        "lender_monthly": null,
+        "units": [
+          {
+            "name": "WALLER ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "1.052800"
+          },
+          {
+            "name": "HC MUD 491",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.000000"
+          },
+          {
+            "name": "HARRIS COUNTY",
+            "type": "county",
+            "levy": "tax",
+            "adopted": "0.417500"
+          },
+          {
+            "name": "HARRIS CO FLOOD CNTRL",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.052660"
+          },
+          {
+            "name": "PORT OF HOUSTON AUTHY",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.006030"
+          },
+          {
+            "name": "HARRIS CO HOSP DIST",
+            "type": "hospital",
+            "levy": "tax",
+            "adopted": "0.195280"
+          },
+          {
+            "name": "HARRIS CO EDUC DEPT",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.004797"
+          },
+          {
+            "name": "HC EMERG SRV DIST 9",
+            "type": "esd",
+            "levy": "tax",
+            "adopted": "0.045000"
+          },
+          {
+            "name": "HC WCID 158",
+            "type": "wcid",
+            "levy": "tax",
+            "adopted": null
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "2033.40",
+        "second_year_tax": "13740.07",
+        "left_out": ["HC WCID 158"],
+        "first_year_units": [
+          "771.70",
+          "733.00",
+          "306.03",
+          "38.60",
+          "4.42",
+          "143.14",
+          "3.52",
+          "32.99",
+          null
+        ],
+        "second_year_units": [
+          "5214.56",
+          "4953.04",
+          "2067.89",
+          "260.83",
+          "29.87",
+          "967.23",
+          "23.76",
+          "222.89",
+          null
+        ],
+        "escrow_basis": "second_year_tax",
+        "monthly_before": "1145.01",
+        "cushion_before": "2290.02",
+        "on_hand_at_second_bill": "16030.14",
+        "monthly_after": "1145.01",
+        "cushion_after": "2290.02",
+        "shortage": "0.00",
+        "deficiency": "0.00",
+        "surplus": "0.05",
+        "shortage_monthly": "0.00",
+        "columns": {
+          "Before": ["1145.01", "0.00", "0.00"],
+          "Catch-up year": ["1145.01", "0.00", "0.00"],
+          "After": ["1145.01", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "1145.01",
+        "dates": {
+          "first_payment": "2027-12",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "catch_up_from": "2028-02",
+          "catch_up_to": "2029-01",
+          "after_from": "2029-02"
+        }
+      }
+    }
+  ]
+}

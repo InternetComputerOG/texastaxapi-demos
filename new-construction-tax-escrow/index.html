@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Texas new construction property tax and escrow calculator</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 56rem; margin: 2rem auto; padding: 0 1rem; }
+    input { font: inherit; padding: 0.4rem; }
+    label { display: block; margin-top: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid #ccc; }
+    .note { color: #555; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Texas new construction property tax and escrow calculator</h1>
+
+  <!-- 1. The address: one lookup through our own server, which holds the key. -->
+  <form id="ask">
+    <label for="address">Texas street address</label>
+    <input id="address" size="40" required />
+    <button>Look up</button>
+  </form>
+  <p class="note">Not found? Try the city and ZIP on the county's tax record, or a finished neighbor's address.</p>
+  <p id="status" role="status"></p>
+
+  <!-- 2. The values, closing month and escrow: recomputed in the browser, no second lookup. -->
+  <section id="result" hidden>
+    <p><strong id="where"></strong></p>
+    <label for="recorded" id="recorded-label">Recorded value ($)</label>
+    <input id="recorded" inputmode="decimal" />
+    <p class="note" id="recorded-note"></p>
+    <label for="finished">Purchase price or expected finished value ($)</label>
+    <input id="finished" inputmode="decimal" placeholder="Enter the price" />
+    <label for="closing">Closing month</label>
+    <input id="closing" type="month" />
+    <label for="lender">The lender's monthly tax escrow ($, optional)</label>
+    <input id="lender" inputmode="decimal" placeholder="Set from the first year's tax" />
+    <p id="message"></p>
+    <div id="out" hidden>
+      <table>
+        <thead><tr><th>Taxing unit</th><th id="y1"></th><th id="y2"></th></tr></thead>
+        <tbody id="units"></tbody>
+        <tfoot><tr><th>Total</th><td><strong id="t1"></strong></td><td><strong id="t2"></strong></td></tr></tfoot>
+      </table>
+      <p class="note" id="left-out"></p>
+      <table><tbody id="lines"></tbody></table>
+      <p id="outcome"></p>
+      <table>
+        <thead><tr><th>Monthly tax escrow</th><th>The year ahead</th><th>Catching up on the bill just due</th><th>Refilling the cushion</th><th>Monthly</th></tr></thead>
+        <tbody id="columns"></tbody>
+      </table>
+    </div>
+    <p class="note">
+      Both years at this year's adopted rates with no exemption. Taxes are the only escrow item, paid once a year by
+      January 31, with a full two-month cushion. A PID's assessment is not a tax and is not in it. An estimate, not
+      the tax bill or your servicer's escrow statement.
+    </p>
+    <p class="note" id="request-id"></p>
+  </section>
+  <p class="note"><small>District tax data by <a href="https://texastaxapi.com/">TexasTaxAPI.com</a></small></p>
+
+  <script type="module">
+    import { escrow } from "./calc.js";
+
+    const $ = (id) => document.getElementById(id);
+    const money = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const clean = (s) => s.replace(/[$,\s]/g, "");
+    const cell = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+    const row = (...cells) => {
+      const tr = document.createElement("tr");
+      tr.append(cell("th", cells[0]), ...cells.slice(1).map((c) => cell("td", c)));
+      return tr;
+    };
+    let body = null; // the last API answer; every recompute reads it
+    let taxYear = new Date().getFullYear();
+    $("closing").value = new Date().toISOString().slice(0, 7);
+
+    $("ask").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("status").textContent = "Looking up…";
+      const res = await fetch("/lookup?address=" + encodeURIComponent($("address").value));
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.units) {
+        // An error answer carries { error: { code, message } }; an ambiguous address lists candidates.
+        $("status").textContent = json.error?.message ?? `The lookup was not answered (${res.status}).`;
+        $("result").hidden = true;
+        return;
+      }
+      body = json;
+      $("status").textContent = "";
+      $("where").textContent = `${json.address?.normalized ?? json.address?.input ?? ""}, ${json.county?.name} County`;
+      // parcel.value is the appraisal district's January 1 value: for a new build often the lot alone.
+      const v = json.parcel?.value;
+      taxYear = Number(v?.tax_year ?? json.units.find((u) => u.tax_year)?.tax_year ?? taxYear);
+      $("recorded").value = v?.amount ?? "";
+      $("recorded-label").textContent = v ? `Recorded ${v.kind} value, ${v.tax_year} ($)` : "Recorded value ($)";
+      $("recorded-note").textContent = v
+        ? "The value the first bill taxes; often the lot alone for a new build. Change it if yours differs."
+        : "The county gives no value for this parcel. Enter the value on the tax record.";
+      $("request-id").textContent = `Request id: ${res.headers.get("x-request-id") ?? "none"}`;
+      $("result").hidden = false;
+      render();
+    });
+
+    for (const id of ["recorded", "finished", "closing", "lender"]) $(id).addEventListener("input", render);
+
+    function render() {
+      // A PID (levy "assessment") is not a tax: leave it out.
+      const units = body.units
+        .filter((u) => u.levy !== "assessment")
+        .map((u) => ({ name: u.name, adopted: u.rates?.adopted ?? null }));
+      const ready = clean($("recorded").value) && clean($("finished").value);
+      const r = ready
+        ? escrow(
+            {
+              recorded_value: clean($("recorded").value), tax_year: taxYear,
+              finished_value: clean($("finished").value), closing_month: $("closing").value,
+              lender_monthly: clean($("lender").value) || null,
+            },
+            units,
+          )
+        : null;
+      $("message").textContent = r ? "" : !ready ? "Enter the recorded value and the price or the value you expect."
+        : "Enter each figure as a number and the closing month as a month.";
+      $("out").hidden = !r;
+      if (!r) return;
+      $("y1").textContent = `First year (${taxYear})`;
+      $("y2").textContent = `Second year (${taxYear + 1})`;
+      $("units").replaceChildren(...units.map((u, i) =>
+        r.first_year_units[i] === null
+          ? row(u.name, "No adopted rate yet: left out", "")
+          : row(u.name, money(r.first_year_units[i]), money(r.second_year_units[i]))));
+      $("t1").textContent = money(r.first_year_tax);
+      $("t2").textContent = money(r.second_year_tax);
+      $("left-out").textContent = r.left_out.length
+        ? `Both totals leave out ${r.left_out.length} unit(s) with no adopted rate yet: ${r.left_out.join(", ")}, so they are low.`
+        : "";
+      $("lines").replaceChildren(
+        row("Monthly tax escrow at closing", money(r.monthly_before)),
+        row("Cushion (two months)", money(r.cushion_before)),
+        row(`On hand when the second bill is due (${r.dates.second_bill_due})`, money(r.on_hand_at_second_bill)),
+        row("New monthly tax escrow", `${money(r.monthly_after)}, with a ${money(r.cushion_after)} cushion`),
+        row("Shortage", money(r.shortage) + (Number(r.deficiency) > 0 ? ` (${money(r.deficiency)} of it a deficiency if the servicer pays first)` : "")),
+        row("Spread over 12 months", `${money(r.shortage_monthly)} a month`),
+        row(`Catch-up year (${r.dates.catch_up_from} to ${r.dates.catch_up_to})`, money(r.catch_up_monthly)),
+      );
+      $("outcome").textContent = Number(r.shortage) > 0 ? ""
+        : (r.escrow_basis === "second_year_tax" ? "The second bill is known by this closing: no catch-up year."
+          : "The tax record already carries this value: no catch-up year.")
+          + (Number(r.surplus) > 0 ? ` ${money(r.surplus)} over.` : "");
+      $("columns").replaceChildren(...Object.entries(r.columns).map(([name, parts]) =>
+        row(name, ...parts.map(money), money(parts.reduce((a, x) => a + Number(x), 0)))));
+    }
+  </script>
+</body>
+</html>
