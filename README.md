@@ -60,6 +60,16 @@ including the special districts (MUDs, PIDs, ESDs) other tax sources miss — fr
       <a href="https://texastaxapi.com/demos/dscr">Try it live →</a>
     </td>
   </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="new-construction-tax-escrow/"><picture><source media="(prefers-color-scheme: dark)" srcset="new-construction-tax-escrow/card-dark.svg"><img src="new-construction-tax-escrow/card.svg" width="200" height="150" alt=""></picture></a><br>
+      <b><a href="new-construction-tax-escrow/">New construction tax and escrow</a></b><br>
+      A Texas new build's first and second year's tax, unit by unit, and the escrow shortage and catch-up payment.<br>
+      <a href="https://texastaxapi.com/demos/new-construction-tax-escrow">Try it live →</a>
+    </td>
+    <td width="33%" valign="top"></td>
+    <td width="33%" valign="top"></td>
+  </tr>
 </table>
 
 New demos start from [TEMPLATE.md](TEMPLATE.md).
