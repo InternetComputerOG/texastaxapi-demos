@@ -71,9 +71,7 @@
       "expected": {
         "first_year_tax": "2033.40",
         "second_year_tax": "13740.07",
-        "left_out": [
-          "HC WCID 158"
-        ],
+        "left_out": ["HC WCID 158"],
         "first_year_units": [
           "771.70",
           "733.00",
@@ -107,21 +105,9 @@
         "surplus": "0.00",
         "shortage_monthly": "1138.15",
         "columns": {
-          "Before": [
-            "169.45",
-            "0.00",
-            "0.00"
-          ],
-          "Catch-up year": [
-            "1145.01",
-            "975.56",
-            "162.59"
-          ],
-          "After": [
-            "1145.01",
-            "0.00",
-            "0.00"
-          ]
+          "Before": ["169.45", "0.00", "0.00"],
+          "Catch-up year": ["1145.01", "975.56", "162.59"],
+          "After": ["1145.01", "0.00", "0.00"]
         },
         "catch_up_monthly": "2283.16",
         "dates": {
@@ -202,9 +188,7 @@
       "expected": {
         "first_year_tax": "2033.40",
         "second_year_tax": "15948.12",
-        "left_out": [
-          "HC WCID 158"
-        ],
+        "left_out": ["HC WCID 158"],
         "first_year_units": [
           "771.70",
           "733.00",
@@ -238,21 +222,9 @@
         "surplus": "0.00",
         "shortage_monthly": "1352.82",
         "columns": {
-          "Before": [
-            "169.45",
-            "0.00",
-            "0.00"
-          ],
-          "Catch-up year": [
-            "1329.01",
-            "1159.56",
-            "193.26"
-          ],
-          "After": [
-            "1329.01",
-            "0.00",
-            "0.00"
-          ]
+          "Before": ["169.45", "0.00", "0.00"],
+          "Catch-up year": ["1329.01", "1159.56", "193.26"],
+          "After": ["1329.01", "0.00", "0.00"]
         },
         "catch_up_monthly": "2681.83",
         "dates": {
@@ -333,9 +305,7 @@
       "expected": {
         "first_year_tax": "12865.66",
         "second_year_tax": "13740.07",
-        "left_out": [
-          "HC WCID 158"
-        ],
+        "left_out": ["HC WCID 158"],
         "first_year_units": [
           "4882.71",
           "4637.83",
@@ -369,21 +339,9 @@
         "surplus": "0.00",
         "shortage_monthly": "85.01",
         "columns": {
-          "Before": [
-            "1072.14",
-            "0.00",
-            "0.00"
-          ],
-          "Catch-up year": [
-            "1145.01",
-            "72.87",
-            "12.14"
-          ],
-          "After": [
-            "1145.01",
-            "0.00",
-            "0.00"
-          ]
+          "Before": ["1072.14", "0.00", "0.00"],
+          "Catch-up year": ["1145.01", "72.87", "12.14"],
+          "After": ["1145.01", "0.00", "0.00"]
         },
         "catch_up_monthly": "1230.02",
         "dates": {
@@ -464,9 +422,7 @@
       "expected": {
         "first_year_tax": "12865.66",
         "second_year_tax": "12865.66",
-        "left_out": [
-          "HC WCID 158"
-        ],
+        "left_out": ["HC WCID 158"],
         "first_year_units": [
           "4882.71",
           "4637.83",
@@ -500,21 +456,9 @@
         "surplus": "0.02",
         "shortage_monthly": "0.00",
         "columns": {
-          "Before": [
-            "1072.14",
-            "0.00",
-            "0.00"
-          ],
-          "Catch-up year": [
-            "1072.14",
-            "0.00",
-            "0.00"
-          ],
-          "After": [
-            "1072.14",
-            "0.00",
-            "0.00"
-          ]
+          "Before": ["1072.14", "0.00", "0.00"],
+          "Catch-up year": ["1072.14", "0.00", "0.00"],
+          "After": ["1072.14", "0.00", "0.00"]
         },
         "catch_up_monthly": "1072.14",
         "dates": {
@@ -595,9 +539,7 @@
       "expected": {
         "first_year_tax": "2033.40",
         "second_year_tax": "13740.07",
-        "left_out": [
-          "HC WCID 158"
-        ],
+        "left_out": ["HC WCID 158"],
         "first_year_units": [
           "771.70",
           "733.00",
@@ -631,21 +573,9 @@
         "surplus": "0.00",
         "shortage_monthly": "1102.51",
         "columns": {
-          "Before": [
-            "200.00",
-            "0.00",
-            "0.00"
-          ],
-          "Catch-up year": [
-            "1145.01",
-            "945.01",
-            "157.50"
-          ],
-          "After": [
-            "1145.01",
-            "0.00",
-            "0.00"
-          ]
+          "Before": ["200.00", "0.00", "0.00"],
+          "Catch-up year": ["1145.01", "945.01", "157.50"],
+          "After": ["1145.01", "0.00", "0.00"]
         },
         "catch_up_monthly": "2247.52",
         "dates": {
@@ -708,9 +638,7 @@
       "expected": {
         "first_year_tax": "5151.25",
         "second_year_tax": "9952.06",
-        "left_out": [
-          "Missouri City Limited Purpose"
-        ],
+        "left_out": ["Missouri City Limited Purpose"],
         "first_year_units": [
           "17.91",
           "728.88",
@@ -738,21 +666,9 @@
         "surplus": "0.00",
         "shortage_monthly": "466.75",
         "columns": {
-          "Before": [
-            "429.27",
-            "0.00",
-            "0.00"
-          ],
-          "Catch-up year": [
-            "829.34",
-            "400.07",
-            "66.68"
-          ],
-          "After": [
-            "829.34",
-            "0.00",
-            "0.00"
-          ]
+          "Before": ["429.27", "0.00", "0.00"],
+          "Catch-up year": ["829.34", "400.07", "66.68"],
+          "After": ["829.34", "0.00", "0.00"]
         },
         "catch_up_monthly": "1296.09",
         "dates": {
@@ -833,9 +749,7 @@
       "expected": {
         "first_year_tax": "2033.40",
         "second_year_tax": "13740.07",
-        "left_out": [
-          "HC WCID 158"
-        ],
+        "left_out": ["HC WCID 158"],
         "first_year_units": [
           "771.70",
           "733.00",
@@ -869,21 +783,9 @@
         "surplus": "0.05",
         "shortage_monthly": "0.00",
         "columns": {
-          "Before": [
-            "1145.01",
-            "0.00",
-            "0.00"
-          ],
-          "Catch-up year": [
-            "1145.01",
-            "0.00",
-            "0.00"
-          ],
-          "After": [
-            "1145.01",
-            "0.00",
-            "0.00"
-          ]
+          "Before": ["1145.01", "0.00", "0.00"],
+          "Catch-up year": ["1145.01", "0.00", "0.00"],
+          "After": ["1145.01", "0.00", "0.00"]
         },
         "catch_up_monthly": "1145.01",
         "dates": {
