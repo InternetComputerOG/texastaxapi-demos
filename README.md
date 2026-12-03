@@ -81,7 +81,9 @@ rates, each value with its source. Each demo here calls `/v1/lookup` and does so
 
 ## Get a free key
 
-Sign up at <https://texastaxapi.com/account/login>. The account page shows your key.
+Give a demo's "Build your own" prompt to an agent that can send HTTP requests: it signs you up by
+<https://texastaxapi.com/auth.md>, asks you for the code mailed to you, and writes the key into `.env`. Or sign up
+yourself at <https://texastaxapi.com/account/login>; the account page shows your key.
 
 ## Run a demo
 
