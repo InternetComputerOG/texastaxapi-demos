@@ -64,7 +64,7 @@ Build what the README describes and nothing more, in the form that fits where yo
 The key only ever lives on a server, in a .env file with TEXASTAXAPI_KEY and TEXASTAXAPI_API_URL (default https://api.texastaxapi.com), never in browser code or an artifact. If .env exists, keep its values; if not, create it with an empty TEXASTAXAPI_KEY and that default URL.
 
 For a server build, walk me through, one short step at a time:
-1. If TEXASTAXAPI_KEY is empty: get a free key at https://texastaxapi.com/account/login (sign in with your email; your account page shows the key) and paste it after TEXASTAXAPI_KEY= in .env. Never ask me to paste the key into this chat.
+1. If TEXASTAXAPI_KEY is empty: get my free key by https://texastaxapi.com/auth.md (ask my email; read the code from my mail if you can, else ask me) and write it into .env, never into this chat. If you cannot send that request, walk me through https://texastaxapi.com/account/login instead.
 2. Give me the exact command that starts the server.
 3. Open the address it prints and look up 13252 George Bush St, Manor, TX 78653.
 
