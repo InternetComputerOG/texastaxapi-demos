@@ -1,4 +1,4 @@
-# Texas DSCR calculator with the address's real tax
+# DSCR calculator with the address's real tax
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="card-dark.svg">

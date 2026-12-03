@@ -23,19 +23,19 @@ including the special districts (MUDs, PIDs, ESDs) other tax sources miss — fr
   <tr>
     <td width="33%" valign="top">
       <a href="property-tax-estimate/"><picture><source media="(prefers-color-scheme: dark)" srcset="property-tax-estimate/card-dark.svg"><img src="property-tax-estimate/card.svg" width="200" height="150" alt=""></picture></a><br>
-      <b><a href="property-tax-estimate/">Property tax estimate</a></b><br>
+      <b><a href="property-tax-estimate/">Property tax calculator by address</a></b><br>
       Each taxing unit's adopted rate and tax for a Texas address, and the total.<br>
       <a href="https://texastaxapi.com/demos/property-tax-estimate">Try it live →</a>
     </td>
     <td width="33%" valign="top">
       <a href="special-district-check/"><picture><source media="(prefers-color-scheme: dark)" srcset="special-district-check/card-dark.svg"><img src="special-district-check/card.svg" width="200" height="150" alt=""></picture></a><br>
-      <b><a href="special-district-check/">Special district check</a></b><br>
+      <b><a href="special-district-check/">MUD, PID and ESD check for an address</a></b><br>
       Whether a Texas address sits in a MUD, PID or ESD, what each levies, and the purchaser notice it carries.<br>
       <a href="https://texastaxapi.com/demos/special-district-check">Try it live →</a>
     </td>
     <td width="33%" valign="top">
       <a href="homestead-savings/"><picture><source media="(prefers-color-scheme: dark)" srcset="homestead-savings/card-dark.svg"><img src="homestead-savings/card.svg" width="200" height="150" alt=""></picture></a><br>
-      <b><a href="homestead-savings/">Homestead savings</a></b><br>
+      <b><a href="homestead-savings/">Homestead exemption savings by address</a></b><br>
       What the school homestead exemption saves at a Texas address, with the 65+ amount.<br>
       <a href="https://texastaxapi.com/demos/homestead-savings">Try it live →</a>
     </td>
@@ -43,19 +43,19 @@ including the special districts (MUDs, PIDs, ESDs) other tax sources miss — fr
   <tr>
     <td width="33%" valign="top">
       <a href="tax-proration/"><picture><source media="(prefers-color-scheme: dark)" srcset="tax-proration/card-dark.svg"><img src="tax-proration/card.svg" width="200" height="150" alt=""></picture></a><br>
-      <b><a href="tax-proration/">Tax proration</a></b><br>
+      <b><a href="tax-proration/">Property tax proration at closing</a></b><br>
       The year's property tax at a Texas address split between seller and buyer at closing, and who credits whom.<br>
       <a href="https://texastaxapi.com/demos/tax-proration">Try it live →</a>
     </td>
     <td width="33%" valign="top">
       <a href="mortgage-escrow/"><picture><source media="(prefers-color-scheme: dark)" srcset="mortgage-escrow/card-dark.svg"><img src="mortgage-escrow/card.svg" width="200" height="150" alt=""></picture></a><br>
-      <b><a href="mortgage-escrow/">Mortgage with escrow</a></b><br>
+      <b><a href="mortgage-escrow/">Mortgage payment with the address's real tax</a></b><br>
       The monthly mortgage payment on a Texas address with its own property tax in escrow, insurance and HOA.<br>
       <a href="https://texastaxapi.com/demos/mortgage-escrow">Try it live →</a>
     </td>
     <td width="33%" valign="top">
       <a href="dscr/"><picture><source media="(prefers-color-scheme: dark)" srcset="dscr/card-dark.svg"><img src="dscr/card.svg" width="200" height="150" alt=""></picture></a><br>
-      <b><a href="dscr/">DSCR calculator</a></b><br>
+      <b><a href="dscr/">DSCR calculator with the address's real tax</a></b><br>
       The debt service coverage ratio of a Texas rental, rent over the full payment with the address's own tax.<br>
       <a href="https://texastaxapi.com/demos/dscr">Try it live →</a>
     </td>

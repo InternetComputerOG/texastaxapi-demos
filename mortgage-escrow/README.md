@@ -1,4 +1,4 @@
-# Texas mortgage payment with the address's real tax
+# Mortgage payment with the address's real tax
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="card-dark.svg">
@@ -45,7 +45,7 @@ The agent reads this README and the docs, builds your own copy in the form that 
 chat app with the texastaxapi.com connector, else what you choose), and walks you through the steps only you can do.
 
 ```text
-Set up my own copy of the texastaxapi.com demo "Texas mortgage payment with the address's real tax" (https://texastaxapi.com/demos/mortgage-escrow), and walk me through the steps only I can do.
+Set up my own copy of the texastaxapi.com demo "Mortgage payment with the address's real tax" (https://texastaxapi.com/demos/mortgage-escrow), and walk me through the steps only I can do.
 
 For the details, read these before you build anything:
 - https://raw.githubusercontent.com/InternetComputerOG/texastaxapi-demos/main/mortgage-escrow/README.md: the formula, its sources, the fields it reads and the one API call. The demo's code is in that folder; you may start from it.
