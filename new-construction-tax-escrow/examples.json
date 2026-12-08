@@ -1,6 +1,6 @@
 {
   "slug": "new-construction-tax-escrow",
-  "formula": "work/research/demos/discovery.md \u00a76.7: T1 = the property-tax-estimate total at the recorded value, T2 at the finished value (same adopted rates, no exemptions); p1 = the lender's monthly figure, else round(T1/12) (round(T2/12) when closing is on or after October of the year after the recorded tax year); cushion = 2 x monthly; on hand when the second bill is due = 12 x p1 + 2 x p1; p2 = round(T2/12); shortage = max(0, T2 + 2 x p2 - on hand), spread over 12 months; catch-up monthly = p2 + round(shortage/12); columns: year ahead p2, catch-up round((T2 - 12 x p1)/12), cushion refill the rest; half up to the cent",
+  "formula": "work/research/demos/discovery.md §6.7: T1 = the property-tax-estimate total at the recorded value, T2 at the finished value (same adopted rates, no exemptions); p1 = the lender's monthly figure, else round(T1/12) (round(T2/12) when closing is on or after October of the year after the recorded tax year); cushion = 2 x monthly; p2 = round(T2/12); the analysis is the first yearly review (12 months from the first payment, two months after closing) ending in or after October of the year after the tax year: if it ends before January, k = the payments at p2 still due before the January payment, else k = 0 and the analysis is at that payment; on hand = (14 - k) x p1; shortage = max(0, T2 + (2 - k) x p2 - on hand), spread over 12 months from the review; catch-up monthly = p2 + round(shortage/12); columns: year ahead p2, catch-up round((T2 - (12 - k) x p1 - k x p2)/12), cushion refill the rest; half up to the cent",
   "rates_source": "Harris: texastaxapi.com lookup of account 1481970010001 (workers/web/seo/records/property-tax-new-construction-texas/), its local run 2026-12-03 equal unit for unit; Fort Bend: local wrangler dev lookup 2026-12-03; tax_year 2026",
   "examples": [
     {
@@ -97,7 +97,8 @@
         "escrow_basis": "first_year_tax",
         "monthly_before": "169.45",
         "cushion_before": "338.90",
-        "on_hand_at_second_bill": "2372.30",
+        "on_hand_at_review": "2372.30",
+        "payments_before_bill": 0,
         "monthly_after": "1145.01",
         "cushion_after": "2290.02",
         "shortage": "13657.79",
@@ -114,6 +115,7 @@
           "first_payment": "2027-02",
           "first_bill_due": "2027-01-31",
           "second_bill_due": "2028-01-31",
+          "review": "2028-01",
           "catch_up_from": "2028-02",
           "catch_up_to": "2029-01",
           "after_from": "2029-02"
@@ -214,7 +216,8 @@
         "escrow_basis": "first_year_tax",
         "monthly_before": "169.45",
         "cushion_before": "338.90",
-        "on_hand_at_second_bill": "2372.30",
+        "on_hand_at_review": "2372.30",
+        "payments_before_bill": 0,
         "monthly_after": "1329.01",
         "cushion_after": "2658.02",
         "shortage": "16233.84",
@@ -231,6 +234,7 @@
           "first_payment": "2027-02",
           "first_bill_due": "2027-01-31",
           "second_bill_due": "2028-01-31",
+          "review": "2028-01",
           "catch_up_from": "2028-02",
           "catch_up_to": "2029-01",
           "after_from": "2029-02"
@@ -331,7 +335,8 @@
         "escrow_basis": "first_year_tax",
         "monthly_before": "1072.14",
         "cushion_before": "2144.28",
-        "on_hand_at_second_bill": "15009.96",
+        "on_hand_at_review": "15009.96",
+        "payments_before_bill": 0,
         "monthly_after": "1145.01",
         "cushion_after": "2290.02",
         "shortage": "1020.13",
@@ -348,6 +353,7 @@
           "first_payment": "2027-02",
           "first_bill_due": "2027-01-31",
           "second_bill_due": "2028-01-31",
+          "review": "2028-01",
           "catch_up_from": "2028-02",
           "catch_up_to": "2029-01",
           "after_from": "2029-02"
@@ -448,7 +454,8 @@
         "escrow_basis": "first_year_tax",
         "monthly_before": "1072.14",
         "cushion_before": "2144.28",
-        "on_hand_at_second_bill": "15009.96",
+        "on_hand_at_review": "15009.96",
+        "payments_before_bill": 0,
         "monthly_after": "1072.14",
         "cushion_after": "2144.28",
         "shortage": "0.00",
@@ -465,6 +472,7 @@
           "first_payment": "2027-02",
           "first_bill_due": "2027-01-31",
           "second_bill_due": "2028-01-31",
+          "review": "2028-01",
           "catch_up_from": "2028-02",
           "catch_up_to": "2029-01",
           "after_from": "2029-02"
@@ -565,7 +573,8 @@
         "escrow_basis": "lender",
         "monthly_before": "200.00",
         "cushion_before": "400.00",
-        "on_hand_at_second_bill": "2800.00",
+        "on_hand_at_review": "2800.00",
+        "payments_before_bill": 0,
         "monthly_after": "1145.01",
         "cushion_after": "2290.02",
         "shortage": "13230.09",
@@ -582,6 +591,7 @@
           "first_payment": "2027-02",
           "first_bill_due": "2027-01-31",
           "second_bill_due": "2028-01-31",
+          "review": "2028-01",
           "catch_up_from": "2028-02",
           "catch_up_to": "2029-01",
           "after_from": "2029-02"
@@ -658,7 +668,8 @@
         "escrow_basis": "first_year_tax",
         "monthly_before": "429.27",
         "cushion_before": "858.54",
-        "on_hand_at_second_bill": "6009.78",
+        "on_hand_at_review": "6009.78",
+        "payments_before_bill": 0,
         "monthly_after": "829.34",
         "cushion_after": "1658.68",
         "shortage": "5600.96",
@@ -675,6 +686,7 @@
           "first_payment": "2027-02",
           "first_bill_due": "2027-01-31",
           "second_bill_due": "2028-01-31",
+          "review": "2028-01",
           "catch_up_from": "2028-02",
           "catch_up_to": "2029-01",
           "after_from": "2029-02"
@@ -775,7 +787,8 @@
         "escrow_basis": "second_year_tax",
         "monthly_before": "1145.01",
         "cushion_before": "2290.02",
-        "on_hand_at_second_bill": "16030.14",
+        "on_hand_at_review": "16030.14",
+        "payments_before_bill": 0,
         "monthly_after": "1145.01",
         "cushion_after": "2290.02",
         "shortage": "0.00",
@@ -792,6 +805,193 @@
           "first_payment": "2027-12",
           "first_bill_due": "2027-01-31",
           "second_bill_due": "2028-01-31",
+          "review": "2028-01",
+          "catch_up_from": "2028-02",
+          "catch_up_to": "2029-01",
+          "after_from": "2029-02"
+        }
+      }
+    },
+    {
+      "name": "Fort Bend new build, MUD 251 (P04 round 4's example): recorded $45,500, price $396,500, closing Oct 2026, so the first yearly review ends Nov 2027 with two payments due before the bill; TIRZ 4 left out",
+      "input": {
+        "recorded_value": 45500,
+        "tax_year": 2026,
+        "finished_value": 396500,
+        "closing_month": "2026-10",
+        "lender_monthly": null,
+        "units": [
+          {
+            "name": "FORT BEND MUD 251",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.500000"
+          },
+          {
+            "name": "FORT BEND ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "0.996900"
+          },
+          {
+            "name": "FORT BEND CO GEN FUND",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.407000"
+          },
+          {
+            "name": "FORT BEND CO DRNG",
+            "type": "drainage",
+            "levy": "tax",
+            "adopted": "0.010000"
+          },
+          {
+            "name": "FORT BEND CO TIRZ 4",
+            "type": "other",
+            "levy": "tax",
+            "adopted": null
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "1325.83",
+        "second_year_tax": "11553.62",
+        "left_out": ["FORT BEND CO TIRZ 4"],
+        "first_year_units": ["682.50", "453.59", "185.19", "4.55", null],
+        "second_year_units": ["5947.50", "3952.71", "1613.76", "39.65", null],
+        "escrow_basis": "first_year_tax",
+        "monthly_before": "110.49",
+        "cushion_before": "220.98",
+        "on_hand_at_review": "1325.88",
+        "payments_before_bill": 2,
+        "monthly_after": "962.80",
+        "cushion_after": "1925.60",
+        "shortage": "10227.74",
+        "deficiency": "8302.14",
+        "surplus": "0.00",
+        "shortage_monthly": "852.31",
+        "columns": {
+          "Before": ["110.49", "0.00", "0.00"],
+          "Catch-up year": ["962.80", "710.26", "142.05"],
+          "After": ["962.80", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "1815.11",
+        "dates": {
+          "first_payment": "2026-12",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "review": "2027-11",
+          "catch_up_from": "2027-12",
+          "catch_up_to": "2028-11",
+          "after_from": "2028-12"
+        }
+      }
+    },
+    {
+      "name": "Katy new build, HC MUD 532 (P04 round 6's example, the post to publish): recorded $65,700 lot, price $465,000, closing Dec 2026; no homestead exemption, where the post's $2,236.32 has it",
+      "input": {
+        "recorded_value": 65700,
+        "tax_year": 2026,
+        "finished_value": 465000,
+        "closing_month": "2026-12",
+        "lender_monthly": null,
+        "units": [
+          {
+            "name": "HC MUD 532",
+            "type": "mud",
+            "levy": "tax",
+            "adopted": "1.500000"
+          },
+          {
+            "name": "KATY ISD",
+            "type": "school",
+            "levy": "tax",
+            "adopted": "1.117100"
+          },
+          {
+            "name": "HARRIS COUNTY",
+            "type": "county",
+            "levy": "tax",
+            "adopted": "0.417500"
+          },
+          {
+            "name": "HARRIS CO HOSP DIST",
+            "type": "hospital",
+            "levy": "tax",
+            "adopted": "0.195280"
+          },
+          {
+            "name": "WALLER-HARRIS ESD 200",
+            "type": "esd",
+            "levy": "tax",
+            "adopted": "0.100000"
+          },
+          {
+            "name": "HARRIS CO FLOOD CNTRL",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.052660"
+          },
+          {
+            "name": "PORT OF HOUSTON AUTHY",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.006030"
+          },
+          {
+            "name": "HARRIS CO EDUC DEPT",
+            "type": "other",
+            "levy": "tax",
+            "adopted": "0.004797"
+          }
+        ]
+      },
+      "expected": {
+        "first_year_tax": "2229.44",
+        "second_year_tax": "15779.17",
+        "left_out": [],
+        "first_year_units": [
+          "985.50",
+          "733.93",
+          "274.30",
+          "128.30",
+          "65.70",
+          "34.60",
+          "3.96",
+          "3.15"
+        ],
+        "second_year_units": [
+          "6975.00",
+          "5194.52",
+          "1941.38",
+          "908.05",
+          "465.00",
+          "244.87",
+          "28.04",
+          "22.31"
+        ],
+        "escrow_basis": "first_year_tax",
+        "monthly_before": "185.79",
+        "cushion_before": "371.58",
+        "on_hand_at_review": "2601.06",
+        "payments_before_bill": 0,
+        "monthly_after": "1314.93",
+        "cushion_after": "2629.86",
+        "shortage": "15807.97",
+        "deficiency": "13178.11",
+        "surplus": "0.00",
+        "shortage_monthly": "1317.33",
+        "columns": {
+          "Before": ["185.79", "0.00", "0.00"],
+          "Catch-up year": ["1314.93", "1129.14", "188.19"],
+          "After": ["1314.93", "0.00", "0.00"]
+        },
+        "catch_up_monthly": "2632.26",
+        "dates": {
+          "first_payment": "2027-02",
+          "first_bill_due": "2027-01-31",
+          "second_bill_due": "2028-01-31",
+          "review": "2028-01",
           "catch_up_from": "2028-02",
           "catch_up_to": "2029-01",
           "after_from": "2029-02"

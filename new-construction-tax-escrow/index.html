@@ -140,8 +140,11 @@
       $("lines").replaceChildren(
         row("Monthly tax escrow at closing", money(r.monthly_before)),
         row("Cushion (two months)", money(r.cushion_before)),
-        row(`On hand when the second bill is due (${r.dates.second_bill_due})`, money(r.on_hand_at_second_bill)),
+        row(`On hand at the review (${r.dates.review})`, `${money(r.on_hand_at_review)} (${12 - r.payments_before_bill} payments plus the cushion)`),
         row("New monthly tax escrow", `${money(r.monthly_after)}, with a ${money(r.cushion_after)} cushion`),
+        ...(r.payments_before_bill > 0
+          ? [row(`New payments due before the bill is paid (${r.dates.second_bill_due})`, `− ${r.payments_before_bill} × ${money(r.monthly_after)}`)]
+          : []),
         row("Shortage", money(r.shortage) + (Number(r.deficiency) > 0 ? ` (${money(r.deficiency)} of it a deficiency if the servicer pays first)` : "")),
         row("Spread over 12 months", `${money(r.shortage_monthly)} a month`),
         row(`Catch-up year (${r.dates.catch_up_from} to ${r.dates.catch_up_to})`, money(r.catch_up_monthly)),

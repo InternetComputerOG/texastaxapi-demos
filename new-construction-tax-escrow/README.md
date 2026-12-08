@@ -27,16 +27,23 @@ unit, and the monthly tax escrow before, during and after the catch-up year.
      (§1024.17(c)(7)). Closing on or after October of the year after the recorded tax year, the second bill is known
      and the servicer "shall use that amount": the second year's tax ÷ 12.
   2. Cushion = two months' payments, the most the rule allows (§1024.17(c)(1)(ii)).
-  3. When the second bill is due (January 31; delinquent February 1 under
-     [Tax Code § 31.02](https://statutes.capitol.texas.gov/Docs/TX/htm/TX.31.htm#31.02)) the account holds twelve
-     payments plus the cushion, whatever the closing month.
+  3. The servicer reviews the account at the end of each 12 months from the first payment, two months after closing
+     (§1024.17(c)(3)). The review that sets the catch-up is the first one ending in or after October, when the second
+     bill goes out. If it falls before January, the 1 to 3 payments still due before the bill is paid (January 31;
+     delinquent February 1 under
+     [Tax Code § 31.02](https://statutes.capitol.texas.gov/Docs/TX/htm/TX.31.htm#31.02)) count toward it; otherwise
+     it is taken when the bill is paid. On hand: the cushion plus the payments since the first bill.
   4. New monthly = the second year's tax ÷ 12, with a new two-month cushion. Shortage = the second bill + the new
-     cushion − what is on hand (§1024.17(b)); the part past the balance is a deficiency if the servicer pays first.
-  5. The shortage is spread over 12 months (§1024.17(f)(3)(ii)). The catch-up year's monthly = the new monthly +
-     shortage ÷ 12, split into catching up on the bill just due ((second year's tax − 12 × the old monthly) ÷ 12) and
-     refilling the cushion (the rest). A surplus of $50 or more is refunded within 30 days (§1024.17(f)(2)).
+     cushion − the new payments still due before it − what is on hand: the target balance takes "into account the
+     remaining scheduled periodic payments" (§1024.17(b)). The part past the balance is a deficiency if the servicer
+     pays first.
+  5. The shortage is spread over 12 months (§1024.17(f)(3)(ii)): the catch-up year's monthly = the new monthly +
+     shortage ÷ 12, from the month after the review, split into catching up on the bill (what the payments leave of
+     it, ÷ 12) and refilling the cushion (the rest). A surplus of $50 or more is refunded within 30 days
+     (§1024.17(f)(2)).
 - Every figure is rounded half up to the cent. The simplifications: taxes are the only escrow item, paid once a year,
-  with a full cushion, and the higher bill is found when it is due (an earlier analysis makes the shortage smaller).
+  with a full cushion, the account at its cushion after the first bill, no review between the yearly ones (an extra one
+  earlier makes the shortage smaller), and a review after January taken when the bill is paid.
   The [CFPB's mortgage servicing FAQs](https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/mortserv/mortgage-servicing-faqs/)
   cover shortages, deficiencies and surpluses.
 
