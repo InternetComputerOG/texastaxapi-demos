@@ -21,7 +21,7 @@ including the special districts (MUDs, PIDs, ESDs) other tax sources miss — fr
 
 **TexasTaxAPI.com** is the first and only self-serve developer API for Texas district-level tax data, with over 98%
 state coverage. Its remote MCP server gives an AI assistant the same lookups as the API: the taxing units at a Texas
-address, MUDs, PIDs and ESDs included, each with its rate per $100, tax year and source.
+address, MUDs and ESDs included, each with its rate per $100, tax year and source.
 
 - **Endpoint:** `https://api.texastaxapi.com/mcp` (Streamable HTTP)
 - **OpenAPI:** <https://api.texastaxapi.com/v1/openapi.json>
