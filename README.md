@@ -17,6 +17,139 @@
 Small, runnable examples of using the [Texas Tax API](https://texastaxapi.com) — the tax rates for a Texas address,
 including the special districts (MUDs, PIDs, ESDs) other tax sources miss — from AI agents and ordinary code.
 
+## MCP server
+
+**TexasTaxAPI.com** is the first and only self-serve developer API for Texas district-level tax data, with over 98%
+state coverage. Its remote MCP server gives an AI assistant the same lookups as the API: the taxing units at a Texas
+address, MUDs, PIDs and ESDs included, each with its rate per $100, tax year and source.
+
+- **Endpoint:** `https://api.texastaxapi.com/mcp` (Streamable HTTP)
+- **OpenAPI:** <https://api.texastaxapi.com/v1/openapi.json>
+- **Tools** (read-only, each named for its OpenAPI `operationId`): `lookup_address`, `search_owner`, `get_county`
+- **Site:** <https://texastaxapi.com/?utm_source=github&utm_medium=directory&utm_campaign=directory-listings>
+
+### Sign-in
+
+Every message needs a credential, sent as `Authorization: Bearer`. There are two ways to give one:
+
+- **OAuth.** Add the endpoint by URL. Without a credential it answers `401` with
+  `WWW-Authenticate: Bearer resource_metadata="https://api.texastaxapi.com/.well-known/oauth-protected-resource/mcp"`,
+  and your client signs you in from that metadata.
+- **API key.** Send `Authorization: Bearer <YOUR_API_KEY>`. Keys start with `tta_`. Get one free at
+  <https://texastaxapi.com/account/login>.
+
+### Claude
+
+Claude on the web, Desktop and mobile ([full steps](https://texastaxapi.com/docs/agents/claude)):
+
+1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors). In the Desktop app, choose
+   **Customize**, then **Connectors**.
+2. Choose **Add**, then **Add custom connector**.
+3. Name it `texastaxapi.com` and paste `https://api.texastaxapi.com/mcp`. Choose **Continue**.
+4. Leave the sign-in options marked **Detected** as they are, and choose **Add**.
+5. Choose **Connect**, enter your email, and click the link we send (or type its 8-character code). Then choose
+   **Approve**.
+
+### ChatGPT
+
+ChatGPT on the web, on a Business, Enterprise or Edu plan whose admin has turned on **Create plugins with MCPs**
+([full steps](https://texastaxapi.com/docs/agents/chatgpt)):
+
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins) and choose **+**, then **Add custom MCP server**.
+2. Name it `texastaxapi.com`, and under **Connection** paste `https://api.texastaxapi.com/mcp`.
+3. For authentication, choose **OAuth**.
+4. Accept the warning, then choose **Create as a plugin**.
+5. The first time ChatGPT uses it, sign in with your email and choose **Approve**.
+
+### Cursor
+
+Put this in `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project, with your key in the
+`TTA_API_KEY` environment variable ([full steps](https://texastaxapi.com/docs/agents/developers)):
+
+```json
+{
+  "mcpServers": {
+    "texastaxapi": {
+      "url": "https://api.texastaxapi.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:TTA_API_KEY}" }
+    }
+  }
+}
+```
+
+### Example tool call
+
+A `tools/call` of `lookup_address`:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "lookup_address",
+    "arguments": { "address": "13252 George Bush St, Manor, TX 78653" }
+  }
+}
+```
+
+The result carries the `GET /v1/lookup` body twice: as text in `content`, and as `structuredContent`. Below,
+`structuredContent` is abridged: one of the address's six units is shown with some of its fields, most `parcel`
+fields are left out, and so are `collectors`, `reconcile`, `appraisal_district` and `keyless`. The
+values come from the OpenAPI document's `resolved` example for `/v1/lookup` (read Dec 14, 2026). That example was
+served without a key, so its owner fields are withheld; a keyed MCP call fills them.
+
+```json
+{
+  "content": [{ "type": "text", "text": "<the same body, as JSON text>" }],
+  "structuredContent": {
+    "address": {
+      "input": "13252 George Bush St, Manor, TX 78653",
+      "normalized": "13252 GEORGE BUSH ST, MANOR, TX 78653",
+      "unit": null
+    },
+    "county": { "fips": "48453", "name": "Travis", "state": "detail" },
+    "parcel": {
+      "id": "725831",
+      "situs": "13252 GEORGE BUSH ST, TX 78653",
+      "value": { "kind": "market", "amount": "23668391", "tax_year": 2026 }
+    },
+    "units": [
+      {
+        "name": "COTTONWD CREEK MUD NO 1",
+        "type": "mud",
+        "levy": "tax",
+        "rates": { "proposed": "0.806500", "adopted": "0.806500" },
+        "prior_year": { "rate": "0.773500", "tax": null },
+        "tax_year": 2026,
+        "source": {
+          "type": "county-tax-office",
+          "name": "Travis County Tax Assessor-Collector",
+          "url": "https://tax-office.traviscountytx.gov/"
+        },
+        "fetched_at": "2026-11-17T20:56:19.643Z",
+        "stale": false
+      }
+    ],
+    "total_rate": { "adopted": "1.529216", "summed": 5, "left_out": 1 }
+  },
+  "isError": false,
+  "_meta": { "request_id": "<the route's X-Request-Id>" }
+}
+```
+
+A missing value is `null`, which means unknown, not zero. An estimated tax is not the bill and not a tax certificate.
+
+### Registries
+
+`server.json` at this repository's root describes the remote server for the
+[official MCP Registry](https://registry.modelcontextprotocol.io).
+
+<!-- server.json namespace: a choice for the maintainer. "io.github.InternetComputerOG/texastaxapi" publishes after
+`mcp-publisher login github`; the alternative, "com.texastaxapi/mcp", needs `mcp-publisher login dns` (a TXT record on
+texastaxapi.com) or `login http` (https://texastaxapi.com/.well-known/mcp-registry-auth). The example above is the
+OpenAPI document's `resolved` example for /v1/lookup, read 2026-12-14. -->
+
 ## The demos
 
 <table>
