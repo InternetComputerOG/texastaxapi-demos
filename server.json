@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.InternetComputerOG/texastaxapi",
+  "name": "com.texastaxapi/mcp",
   "title": "TexasTaxAPI.com",
   "description": "Tax data for a Texas address: each taxing unit, special districts (MUDs, PIDs, ESDs) included.",
   "version": "1.0.0",

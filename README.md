@@ -145,9 +145,7 @@ A missing value is `null`, which means unknown, not zero. An estimated tax is no
 `server.json` at this repository's root describes the remote server for the
 [official MCP Registry](https://registry.modelcontextprotocol.io).
 
-<!-- server.json namespace: a choice for the maintainer. "io.github.InternetComputerOG/texastaxapi" publishes after
-`mcp-publisher login github`; the alternative, "com.texastaxapi/mcp", needs `mcp-publisher login dns` (a TXT record on
-texastaxapi.com) or `login http` (https://texastaxapi.com/.well-known/mcp-registry-auth). The example above is the
+<!-- The example above is the
 OpenAPI document's `resolved` example for /v1/lookup, read 2026-12-14. -->
 
 ## The demos
